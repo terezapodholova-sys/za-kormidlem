@@ -22,6 +22,7 @@
 .author{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 16px;padding:5px 12px;color:#143e41;background:#f8e6bf;border-bottom:2px solid #bc985e}.author span{font:bold 12px Arial;letter-spacing:2px}.author select{font:16px Georgia;max-width:95%;padding:7px 12px;background:#fffaea;border:1px solid #ba9859;color:#163f42;border-radius:6px}.reader header,.reader #review{display:none}.paper.wide{width:min(95%,1240px)}.desk{display:grid;grid-template-columns:minmax(0,32fr) minmax(0,68fr);gap:22px;margin-top:22px}.desk aside{font-size:16px;max-height:85vh;overflow:auto;position:sticky;top:6px;align-self:start}.desk h3{margin-top:0}.desk .card{display:block}.desk .fold summary{padding:10px}.desk .pre,.pre,dialog{overflow-wrap:anywhere}.card{display:grid;grid-template-columns:100px 1fr auto;align-items:center;gap:8px;margin:9px 0;border:1px solid #cfb17d;background:#fff9ed;padding:8px;border-radius:7px}.card.chosen,ins,.m1{background:#d6e9d8;color:#184732}.card label{font-size:15px;margin:4px 0}.card label:last-child{grid-column:2/-1}.card button{padding:6px 10px}.card input{accent-color:#125550}.m2{background:#c9e6f4}.m3{background:#ffd2af}del{color:#942d1a;background:#ffe1ce}mark{padding:1px 3px}input{max-width:100%}#editor.focus{position:fixed;inset:0;overflow:auto;background:#fff7e2;z-index:8;padding:4vh max(4vw,calc(50vw - 420px))}body:has(#editor.focus){overflow:hidden}#meter{position:sticky;bottom:0;background:#fff5d8;padding:9px;border-top:1px solid #b58749}#draft{font-size:18px;line-height:1.75}#comparison{margin:18px 0;padding:14px;background:#fffdf4;border:1px solid #ceaf78}#comparison .pre{margin-top:14px}dialog:has(#comparison,iframe){width:min(94%,880px)}.port{position:relative;aspect-ratio:2.1;background-size:cover;background-position:center;border:4px double #dbb878;margin-bottom:20px}.boat{transform:scaleX(-1);position:absolute;width:22%;height:auto;left:25%;bottom:18%;opacity:0}.boat.sailing{opacity:1;animation:sail 4s ease-out}.harbor h2{text-align:center}.harbor .cap{text-align:center}.paper a{color:#104c52}.fold table{overflow-wrap:normal;word-break:normal;hyphens:none}.chart .pin.active{box-shadow:0 0 0 2px #ffe6aa77;outline:none}.chart .pin.active:hover,.chart .pin.active:focus-visible{outline:3px solid #ffdf71}.chart .pin.done:before{content:'✓'}.chart .pin{min-height:0}
 @keyframes sail{from{left:1%;bottom:8%}}@media(prefers-reduced-motion:reduce){.boat.sailing{animation:none}}@media(max-width:850px){.desk,.card{display:block}.desk aside{position:static;max-height:none}.desk #editor{margin-top:20px}.card label{display:block}}@media(max-width:600px){.author select{width:55%;font-size:15px;padding-inline:5px}.author{gap:4px}.author span{font-size:10px;letter-spacing:0}.author button{font-size:13px;padding:4px}.paper nav{flex-wrap:wrap}.paper nav button{min-width:72px}.paper .fold>div{padding-inline:7px}}
 @media(min-width:681px){.paper table:has(td[data-key="Možný důsledek"]) tr>th:first-child{width:11%;min-width:5em;white-space:nowrap;overflow-wrap:normal;word-break:normal;hyphens:none}}
+.islandTarget{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:transparent}.islandTarget:hover,.islandTarget:focus-visible{background:#ffdf7826}.islandTarget:focus-visible{background:#ffda6152}.isle svg{pointer-events:none}.tourInfo .cap{padding-top:10px;margin-right:44px;font-size:12px;letter-spacing:1px}.tourInfo h2{clear:both;margin:10px 0 14px}.tourInfo img{border:3px double #855a2a;border-radius:4px;max-height:32vh;object-fit:contain;background:#124951}.tourInfo p{line-height:1.42}.tourInfo .row{justify-content:space-between;gap:4px}@media(max-width:440px){.tourInfo .row button{font-size:15px;padding-inline:8px}}
 .chart .pin.active{outline:3px solid #fff2aa;box-shadow:0 0 0 6px #9b371e,0 0 16px 9px #ffda7d}.chart .pin.locked{background:#12242e66}.under button{margin:8px}.under{padding-inline:14px}</style><body><header><button class="brand" onclick="intro()">V moři textů</button><nav><button onclick="intro()">Úvod</button><button onclick="home()">Mapa</button><button onclick="taz()">Kompas TAZ</button><button onclick="book()">Lodní deník</button><button onclick="options()">Plavba</button></nav></header><div id="review"></div><div id="warn"></div><main></main><dialog></dialog><div class="print"></div><template id="licenses">Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: Liberation Fonts
 Source: https://github.com/liberationfonts
@@ -29180,7 +29181,7 @@ function launch(){if(!unlocked())return home();if(!s.start){s.start=date();save(
 function home(){
 let ship='<button class="ship" onclick="launch()"><span>'+(!s.start?(unlocked()?'Vyplout':'4. 1. 2027'):ready()?'Pokračovat':'Deník')+'</span></button><button class="dial" aria-label="Kompas TAZ" onclick="taz()"></button>'
 let info=notice()+' '+(count()===24?btn('K majáku','finish()','go'):ready()?btn('Otevřít '+(count()+1)+'. zastávku · '+data[count()][0],'launch()','go'):unlocked()&&!s.start?btn('Vyplout','launch()','go'):'')
-show('<div class="hero"><h1>Tentokrát za kormidlem</h1><div>'+(!s.start?'24 zastávek na cestě k vlastnímu textu':(date()-s.start+1)+'. den plavby · '+count()+' z 24 zastávek splněno')+'</div></div><div class="chart">'+ship+coords.map(([x,y],i)=>pin(i,x/16.79,y/9.37)).join('')+(count()==24?btn('✦','finish()','beacon'):'')+'</div><div class="phone">'+(!s.start?'<div class="pair">'+ship+'</div>':'')+'</div><div class="under">'+info+'</div><div class="phone">'+mobile.map((a,j)=>'<h3>'+islands[j]+'</h3><div class="isle" style="background-image:url('+images[j]+')"><svg viewBox="0 0 100 66.667"><polyline points="'+a.map(([x,y])=>x+','+y/1.5).join(' ')+'" fill="none" stroke="#632219" stroke-width="1" stroke-dasharray="2 1"/></svg>'+a.map(([x,y],k)=>pin(j*6+k,x,y,true)).join('')+(j==3&&count()==24?btn('✦','finish()','beacon'):'')+'</div>').join('')+'</div>','map')}
+show('<div class="hero"><h1>Tentokrát za kormidlem</h1><div>'+(!s.start?'24 zastávek na cestě k vlastnímu textu':(date()-s.start+1)+'. den plavby · '+count()+' z 24 zastávek splněno')+'</div></div><div class="chart">'+ship+islands.map((_,j)=>islandTarget(j)).join('')+coords.map(([x,y],i)=>pin(i,x/16.79,y/9.37)).join('')+(count()==24?btn('✦','finish()','beacon'):'')+'</div><div class="phone">'+(!s.start?'<div class="pair">'+ship+'</div>':'')+'</div><div class="under">'+info+'</div><div class="phone">'+mobile.map((a,j)=>'<h3>'+islands[j]+'</h3><div class="isle" style="background-image:url('+images[j]+')"><svg viewBox="0 0 100 66.667"><polyline points="'+a.map(([x,y])=>x+','+y/1.5).join(' ')+'" fill="none" stroke="#632219" stroke-width="1" stroke-dasharray="2 1"/></svg>'+islandTarget(j,true)+a.map(([x,y],k)=>pin(j*6+k,x,y,true)).join('')+(j==3&&count()==24?btn('✦','finish()','beacon'):'')+'</div>').join('')+'</div>','map')}
 function field(kind,i,label,rows=4){return '<label><b>'+label+'</b><textarea rows="'+rows+'" oninput="writeIt(this,\''+kind+'\','+i+')">'+esc(s[kind][i])+'</textarea></label><small></small>'}
 function writeIt(el,k,i){s[k][i]=el.value;save();el.parentElement.nextElementSibling.textContent='Počet slov · '+(el.value.match(/\S+/g)||[]).length+(document.querySelector('#warn').textContent?'':'   ·   Uloženo v tomto prohlížeči')}
 function oldComplete(){if(!review&&(current!=count()||!ready()))return home();if(first[current][6].some((_,k)=>wordInfo(current,s.a['p'+current+'_0_'+k]||'').includes('Překročen'))){modal('<h2>Ještě zkontroluj délku</h2><p>Zkrať text na stanovený počet slov.</p>'+btn('Upravit odpověď','lesson(current,0)'));return}if(current===7&&('p7_0_0' in s.a||'p7_0_1' in s.a)&&(!compareWords(s.a.p7_0_0??original).ok||!s.a.p7_0_1?.trim()||s.a.p7_0_1.trim()===original)&&!confirm('Zkontroluj tři náhrady a neutrální verzi. Chceš přesto označit zastávku jako splněnou?'))return;if(!s.a[current]?.trim()&&!confirm('Odpověď je prázdná. Máš úkol hotový mimo aplikaci?'))return;if(review)s.c['checked'+current]=true;else s.days.push(date());save();if(current===5)return islandEnd();if(current===17)return thirdEnd();if(current===11)return secondEnd();home();modal('<h2>'+ (count()==24?'Maják svítí!':'Zapsáno do deníku')+'</h2><blockquote>'+data[current][5]+'</blockquote><p>'+(review?'Další zastávku vyber v horní nabídce.':'Další zastávka se otevře zítra podle českého času.')+'</p>'+btn('Lodní deník','book()','go')+btn(count()==24?'Reflexe':'Mapa',count()==24?'finish()':'home()'))}
@@ -29188,7 +29189,7 @@ function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(n
 async function restore(f){if(!f)return;try{let v=JSON.parse(await f.text());if(v.plavba!=='zak-2027'||(v.start&&v.start<startDay)||!Number.isInteger(v.start)||v.start<0||v.start>date()||!Array.isArray(v.days)||v.days.length>24||v.days.some((d,i)=>!Number.isInteger(d)||d>date()||d<(i?v.days[i-1]+1:v.start)||!v.start)||![v.a,v.n,v.c].every(x=>x&&typeof x=='object'&&Object.values(x).every(a=>['boolean','string'].includes(typeof a))))throw Error();if(confirm('Nahradit zdejší postup a odpovědi daty ze zálohy?')){memoryFile=null;s=v;save();home()}}catch{alert('Soubor se nepodařilo načíst. Vyber zálohu plavby ve formátu JSON.')}}
 function intro(){
  const started=!!s.start
- const state=notice()
+ const state=unlocked()?notice():'Klikni na loď a prozkoumej ostrovy přímo na mapě.'
  show(`<div class="welcome"><div class="hero"><h1>Tentokrát za kormidlem</h1><div>24 zastávek na cestě k vlastnímu textu</div></div>
  <article class="paper"><div>
  <div class="pair"><button class="ship" onclick="${started?'home()':'launch()'}"><span>${started||!unlocked()?'Na mapu':'Vyplout'}</span></button><button class="dial" aria-label="Otevřít kompas TAZ" onclick="taz()"></button></div>
@@ -29268,6 +29269,29 @@ start.push(pack(0x4b50,0x0403,...h),n,v);end.push(pack(0x4b50,0x0201,20,...h,0,0
 let c=this.parts.length;return new Blob([...start,...end,pack(0x4b50,0x0605,0,0,c,c,...u(size),...u(offset),0)])}}
 
 const ends=[islandEnd,secondEnd,thirdEnd,fourthEnd]
+const islandTours=[
+ ['Ujel ti autobus. Napíšeš stejnou zprávu kamarádovi, mamince i řediteli školy?', 'Na prvním ostrově si vyzkoušíš, jak se zpráva mění podle toho, komu píšeš a čeho chceš dosáhnout. Seznámíš se s kompasem TAZ a naučíš se vybrat téma, které se ti vejde i do krátkého textu.'],
+ ['Je mezi „Přijdu.“ a „Přijdu…“ nějaký rozdíl?', 'Na ostrově s vodopádem budeš zkoumat, co s vyzněním zprávy udělá jediné slovo nebo znaménko. Zkusíš také přesvědčit různé spolužáky, aby se zapojili do stejné akce. Na každého máš jedinou výpověď.'],
+ ['Zazvonilo. Třicet hlav se sklonilo k displejům. Jak by mohl takový článek pokračovat?', 'V horách si vyzkoušíš, jak zaujmout čtenáře první větou, rozvinout myšlenku a podpořit své stanovisko argumenty. Nakonec si pohraješ se třemi různými zakončeními téhož článku. Přiměješ čtenáře k zamyšlení, k činu, nebo ho pobavíš?'],
+ ['Co by se ti hodilo vědět před nástupem na střední školu?', 'V přístavu připravíš pro budoucí prváky příspěvek do školního časopisu. Na kartičkách si uspořádáš nápady, napíšeš první verzi a dáš ji přečíst skutečnému čtenáři. Pak rozhodneš, co změníš a proč. U majáku si porovnáš všechny tři verze svého textu.']
+]
+function tourLabel(j){return (j+1)+'. ostrov · Zastávky '+(j*6+1)+'–'+(j*6+6)}
+const coasts=[
+ [[45,600],[128,580],[60,505],[160,451],[200,460],[222,404],[320,418],[320,451],[414,428],[554,460],[666,554],[545,617],[498,672],[562,778],[526,820],[340,854],[110,799],[72,728],[115,659],[45,663]],
+ [[137,295],[160,157],[256,66],[366,57],[406,100],[503,34],[717,96],[738,191],[809,305],[754,366],[757,420],[645,459],[497,406],[444,325],[330,400],[200,394]],
+ [[896,350],[976,267],[1030,145],[1110,81],[1158,107],[1235,30],[1412,99],[1450,125],[1525,93],[1572,221],[1627,313],[1525,405],[1405,432],[1310,390],[1320,315],[1235,391],[1212,450],[1103,499],[944,445],[968,382]],
+ [[1105,565],[1201,503],[1302,466],[1427,478],[1487,492],[1568,548],[1645,743],[1550,797],[1517,876],[1302,872],[1241,816],[1340,747],[1337,695],[1203,710]]
+]
+function islandTarget(j,phone=false){
+ const shape=phone?'':' style="clip-path:polygon('+coasts[j].map(([x,y])=>x/16.79+'% '+y/9.37+'%').join(',')+')"'
+ return '<button class="islandTarget" aria-haspopup="dialog" aria-label="Prozkoumat ostrov · '+islands[j]+'" title="'+islands[j]+'" onclick="tour('+j+')"'+shape+'></button>'
+}
+function tour(j){
+ const [question,description]=islandTours[j]
+ modal('<div class="tourInfo"><div class="cap">'+tourLabel(j)+'</div><h2>'+islands[j]+'</h2><img src="'+images[j]+'" alt=""><p><b>'+question+'</b></p><p>'+description+'</p><div class="row">'+btn('Zavřít','dlg.close()')+(j<3?btn('Další ostrov →','tour('+(j+1)+')','go'):btn('První ostrov','tour(0)','go'))+'</div></div>')
+ dlg.scrollTop=0
+}
+
 const startDay=Date.UTC(2027,0,4)/86400000
 function pragueDay(){
  const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Prague',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date())
@@ -29276,7 +29300,7 @@ function pragueDay(){
 }
 function unlocked(){return date()>=startDay}
 function notice(){
- if(!unlocked())return 'Vyplouváme 4. ledna 2027. Do té doby si můžeš prohlédnout mapu a kompas TAZ.'
+ if(!unlocked())return 'Vyplouváme 4. ledna 2027. Už teď můžeš prozkoumat všechny čtyři ostrovy. Klikni na kterýkoli z nich a zjisti, co tě tam čeká.'
  if(!s.start)return 'Klikni na loď a vypluj. Dnes tě čeká první zastávka.'
  if(count()===24)return 'Všech 24 zastávek je za tebou. K úkolům i zápisům se můžeš kdykoli vrátit.'
  if(ready())return 'Čeká tě '+(count()+1)+'. zastávka. Na mapě ji poznáš podle zlatého kroužku.'
@@ -29302,7 +29326,7 @@ function book(port=false){
 }
 function lesson(i,t=0){
  if(!Number.isInteger(i)||i<0||i>=24)return
- if(i>=openTo())return locked(i)
+ if(i>=openTo())return !unlocked()?tour(Math.floor(i/6)):locked(i)
  document.body.classList.remove('reader');current=i
  if(i===19&&!val('ideas'))put('ideas',JSON.stringify([{v:'',on:false}]))
  if(i<18)firstPage(i,t);else fourth(i,t)
